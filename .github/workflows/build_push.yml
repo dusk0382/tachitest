@@ -51,7 +51,7 @@ jobs:
           set -e
 
           if ls app/build/outputs/apk/release/*-signed.apk >/dev/null 2>&1; then
-            mv app/build/outputs/apk/release/*-release-signed.apk TachiyomiSY.apk
+            mv app/build/outputs/apk/release/*-signed.apk TachiyomiSY.apk
           else
             mv app/build/outputs/apk/release/app-armeabi-v7a-release-unsigned.apk TachiyomiSY.apk
           fi
