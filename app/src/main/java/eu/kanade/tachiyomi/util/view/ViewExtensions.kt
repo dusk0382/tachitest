@@ -12,8 +12,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.annotation.MenuRes
 import androidx.appcompat.widget.PopupMenu
-import androidx.compose.animation.core.LocalMotionDurationScale
-import androidx.compose.animation.core.MotionDurationScale
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
@@ -21,11 +19,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionContext
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.ComposeView
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import eu.kanade.presentation.theme.TachiyomiTheme
 import eu.kanade.tachiyomi.R
-import eu.kanade.tachiyomi.util.system.DeviceUtil
 
 inline fun ComponentActivity.setComposeContent(
     parent: CompositionContext? = null,
@@ -33,12 +29,9 @@ inline fun ComponentActivity.setComposeContent(
 ) {
     setContent(parent) {
         TachiyomiTheme {
-            val disableAnimations = DeviceUtil.isLowRamDevice(LocalContext.current)
             CompositionLocalProvider(
                 LocalTextStyle provides MaterialTheme.typography.bodySmall,
                 LocalContentColor provides MaterialTheme.colorScheme.onBackground,
-                // Disable all Compose animations on low-RAM devices for smoother UI
-                LocalMotionDurationScale provides MotionDurationScale(if (disableAnimations) 0f else 1f),
             ) {
                 content()
             }
@@ -52,11 +45,9 @@ fun ComposeView.setComposeContent(
     setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
     setContent {
         TachiyomiTheme {
-            val disableAnimations = DeviceUtil.isLowRamDevice(LocalContext.current)
             CompositionLocalProvider(
                 LocalTextStyle provides MaterialTheme.typography.bodySmall,
                 LocalContentColor provides MaterialTheme.colorScheme.onBackground,
-                LocalMotionDurationScale provides MotionDurationScale(if (disableAnimations) 0f else 1f),
             ) {
                 content()
             }

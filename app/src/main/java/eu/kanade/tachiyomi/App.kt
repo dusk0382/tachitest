@@ -253,7 +253,7 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
 
             memoryCache(
                 MemoryCache.Builder()
-                    .maxSizePercent(context, if (DeviceUtil.isLowRamDevice(context)) 0.10f else 0.20f)
+                    .maxSizePercent(context, if (DeviceUtil.isLowRamDevice(context)) 0.10 else 0.20)
                     .build(),
             )
 
