@@ -102,9 +102,12 @@ class AppModule(val app: Application) : InjektModule {
             }
             // SY <--
 
+            val databaseFile = app.getDatabasePath("tachiyomi.db")
+            databaseFile.parentFile?.mkdirs()
+
             AndroidxSqliteDriver(
                 driver = BundledSQLiteDriver(),
-                databaseType = AndroidxSqliteDatabaseType.FileProvider(app, "tachiyomi.db"),
+                databaseType = AndroidxSqliteDatabaseType.FileProvider(app, databaseFile.name),
                 schema = Database.Schema,
                 configuration = AndroidxSqliteConfiguration(
                     isForeignKeyConstraintsEnabled = true,
